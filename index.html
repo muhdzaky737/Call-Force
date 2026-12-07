@@ -105,6 +105,8 @@ body{background:#fff}
 html{color-scheme:light}
 html,body{background:#fff!important}
 .panel{box-shadow:0 4px 24px rgba(140,0,0,.12);border:1px solid var(--bd)}
+th.gc{color:#12823a;background:#dff7e4}th.gc .ii{color:#12823a}
+.cn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4cc46a,#16a34a);color:#fff;font-weight:600;text-decoration:none;padding:4px 14px;border-radius:999px;white-space:nowrap}.cn:hover{filter:brightness(.92)}.cn svg{width:15px;height:15px}
 .k.w{position:relative;overflow:hidden}.k.w>*{position:relative;z-index:1}
 .k.w::after{content:"";position:absolute;right:0;bottom:0;width:55%;height:75%;background:linear-gradient(180deg,rgba(240,96,96,0),rgba(240,96,96,.28));clip-path:polygon(0 100%,0 72%,25% 58%,50% 64%,75% 28%,100% 14%,100% 100%)}
 .b.p i{opacity:1;background:linear-gradient(#b81414,#6e0000)}
@@ -119,7 +121,7 @@ html,body{background:#fff!important}
 <section id="detail" class="card">
 <h2>Daftar Outlet &amp; Action Plan – <span id="dl"></span></h2>
 <div class="tools"><span id="fl"></span><input id="q" type="search" placeholder="Cari nama outlet, OUTLET_ID, atau RS…"></div>
-<div class="tw"><table><thead><tr><th>No</th><th>OUTLET_ID</th><th>RS</th><th>NAMA_OUTLET</th><th>Acton</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="tw"><table><thead><tr><th>No</th><th>OUTLET_ID</th><th>RS</th><th>NAMA_OUTLET</th><th>Acton</th><th class="gc"><span class="ii" data-ic="phone"></span> Call Now</th></tr></thead><tbody id="tb"></tbody></table></div>
 <div class="pg"><span id="pi"></span><button id="pp">‹ Sebelumnya</button><button id="pn">Berikutnya ›</button></div>
 <p class="note">Klik NAMA_OUTLET untuk melihat detail seluruh data outlet.</p>
 </section></main></div></div>
@@ -172,7 +174,7 @@ $('#dl').textContent=cl=='Branch'?'Branch (Semua Cluster)':cl;
 const t=q.toLowerCase();
 const L=rows().filter(r=>(flt=='all'||(flt=='need'?r[14]<2:r[14]==+flt))&&(!t||[r[0],r[1],r[2]].join(' ').toLowerCase().includes(t))).sort((x,y)=>x[14]-y[14]||String(x[2]||'').localeCompare(String(y[2]||'')));
 const mp=Math.max(Math.ceil(L.length/PS)-1,0);pg=Math.min(pg,mp);
-$('#tb').innerHTML=L.slice(pg*PS,pg*PS+PS).map((r,i)=>`<tr><td>${pg*PS+i+1}</td><td>${r[0]}</td><td>${r[1]||'-'}</td><td><button class="o" data-i="${r.i}">${esc((r[2]||'').trim()||'(Tanpa nama)')}</button></td><td>${badge(r[14])}</td></tr>`).join('')||'<tr><td colspan="5">Tidak ada outlet.</td></tr>';
+$('#tb').innerHTML=L.slice(pg*PS,pg*PS+PS).map((r,i)=>`<tr><td>${pg*PS+i+1}</td><td>${r[0]}</td><td>${r[1]||'-'}</td><td><button class="o" data-i="${r.i}">${esc((r[2]||'').trim()||'(Tanpa nama)')}</button></td><td>${badge(r[14])}</td><td>${r[1]?`<a class="cn" href="tel:+62${r[1]}">${ic('phone')}0${r[1]}</a>`:'-'}</td></tr>`).join('')||'<tr><td colspan="6">Tidak ada outlet.</td></tr>';
 $('#pi').textContent=`${nf(L.length)} outlet · hal ${pg+1}/${mp+1}`;$('#pp').disabled=pg==0;$('#pn').disabled=pg>=mp}
 function modal(i){const r=R[i],I=[['Branch',D.branch],['Cluster',r[3]],['Kabupaten',r[4]],['Kecamatan',r[5]],['Kelurahan',r[6]],['Latitude',r[7]],['Longitude',r[8]],['Nama SF',r[9]],['Jadwal Kategori',r[10]],['TAP',r[11]],['Class M',r[12]],['Pareto M',r[13]]];
 $('#mt').textContent=(r[2]||'').trim()||'(Tanpa nama)';$('#ms').innerHTML=`OUTLET_ID ${r[0]} · RS ${r[1]||'-'} · ${badge(r[14])}`;
